@@ -6,7 +6,7 @@ AI coding agents run arbitrary, model-generated commands. The hard part isn't sp
 
 <!-- Keep this date in sync with last_modified_at in _config.yml — it drives
      <lastmod> in sitemap.xml and dateModified in the JSON-LD graph. -->
-_Last updated: 2026-08-09 · Actively maintained — PRs welcome._
+_Last updated: 2026-11-17 · Actively maintained — PRs welcome._
 
 ## Contents
 
@@ -38,6 +38,7 @@ _Last updated: 2026-08-09 · Actively maintained — PRs welcome._
 | [Sprites (Fly.io)](https://fly.io/sprites)                                   | Firecracker µVM                       | allowlist                     | env-in              | Managed                 | pers         | Prop.      |
 | [microsandbox](https://github.com/superradcompany/microsandbox)              | libkrun µVM                           | configurable (deny opt.)      | brokered            | Self-host (+cloud beta) | pers         | Apache     |
 | [Superserve](https://superserve.ai)                                          | Firecracker µVM                       | configurable (allowlist)      | brokered            | Both                    | both         | Apache     |
+| [CreateOS Sandbox](https://createos.sh/products/sandbox)[^createos]           | Firecracker µVM                       | configurable (allowlist)      | env-in              | Managed                 | both         | Prop.      |
 | [Islo](https://islo.dev)                                                     | Cloud Hypervisor µVM                  | configurable (allow/deny)     | brokered            | Both (BYOC)             | both         | Prop.      |
 | [Declaw](https://declaw.ai)                                                  | Firecracker µVM                       | configurable (allow/deny, L7) | brokered            | Both (BYOC)             | both         | Prop.      |
 | [OmniRun](https://omnirun.io)                                                | Firecracker µVM                       | configurable (allow/deny)     | env-in              | Both                    | eph          | Prop.      |
@@ -58,6 +59,7 @@ _Last updated: 2026-08-09 · Actively maintained — PRs welcome._
 | [Tensorlake](https://tensorlake.ai)                                          | Firecracker+CH µVM                    | full-by-default (allow/deny)  | env-in              | Both (BYOC)             | both         | Prop.      |
 | [Box (ascii.dev)](https://box.ascii.dev)                                     | Linux VM                              | full-by-default               | env-in              | Managed                 | pers         | Prop.      |
 | [Novita](https://novita.ai/sandbox)                                          | Firecracker µVM                       | full-by-default               | env-in              | Managed                 | both         | Prop.      |
+| [Workpaper](https://workpaper.co)                                            | VM (own kernel)                       | full-by-default[^workpaper]       | env-in              | Managed                 | pers         | Prop.      |
 | [Baponi](https://baponi.ai)                                                  | Container (seccomp+cgroups, zero-cap) | **deny-default**              | brokered            | Both                    | both         | Prop.      |
 | [OpenSandbox](https://github.com/alibaba/OpenSandbox)                        | Container (opt. gVisor/Kata/FC)       | configurable (deny avail.)    | brokered            | Self-host               | eph          | Apache     |
 | [Cloudflare Sandboxes](https://developers.cloudflare.com/sandbox/)           | VM-backed container                   | configurable (deny avail.)    | brokered            | Managed                 | both         | Prop.      |
@@ -70,13 +72,13 @@ _Last updated: 2026-08-09 · Actively maintained — PRs welcome._
 
 ## What the data shows
 
-**Restricted-by-default egress is the minority.** Deny-by-default: **Cleanroom, smolvm (smol-machines), Leap0, InstaVM, Mitos, ainclave, Baponi**; allowlist-default: **Sprites**. Sixteen offer _configurable_ egress (opt-in), and the rest ship open outbound or delegate/none (Modal, Beam, Northflank, Arrakis, Box, Morph, Tensorlake, Novita, Kubernetes Agent Sandbox, OpenHands). _Isolation is common; egress control is not._
+**Restricted-by-default egress is the minority.** Deny-by-default: **Cleanroom, smolvm (smol-machines), Leap0, InstaVM, Mitos, ainclave, Baponi**; allowlist-default: **Sprites**. Seventeen offer _configurable_ egress (opt-in), and the rest ship open outbound or delegate/none (Modal, Beam, Northflank, Arrakis, Box, Morph, Tensorlake, Novita, Workpaper, Kubernetes Agent Sandbox, OpenHands). _Isolation is common; egress control is not._
 
-**Secrets brokering (creds kept out of the sandbox)** is now a real cluster: Cleanroom, smolvm, Leap0, InstaVM, Mitos, ainclave, Superserve, Islo, Declaw, Vercel Sandbox, BoxLite, OpenComputer, Blaxel, microsandbox, Runloop, Baponi, OpenSandbox, Cloudflare, Daytona. Env-in: AgentENV, E2B, Modal, Northflank, Beam, Arrakis, SmolVM (Celesto), Qbox, Katakate, Sprites, Morph, Tensorlake, Box, Novita, AIO Sandbox, Kubernetes Agent Sandbox, OpenHands, OmniRun.
+**Secrets brokering (creds kept out of the sandbox)** is now a real cluster: Cleanroom, smolvm, Leap0, InstaVM, Mitos, ainclave, Superserve, Islo, Declaw, Vercel Sandbox, BoxLite, OpenComputer, Blaxel, microsandbox, Runloop, Baponi, OpenSandbox, Cloudflare, Daytona. Env-in: AgentENV, E2B, Modal, Northflank, Beam, Arrakis, SmolVM (Celesto), Qbox, Katakate, Sprites, Morph, Tensorlake, Box, Novita, Workpaper, AIO Sandbox, Kubernetes Agent Sandbox, OpenHands, OmniRun, CreateOS Sandbox.
 
 **The strong-posture set** (µVM/VM **and** restricted egress **and** brokered secrets) is small: **Cleanroom, smolvm (smol-machines), Leap0, InstaVM, Mitos, ainclave** — plus Superserve/Islo/Declaw/OpenComputer on configurable egress. That's the bar to beat.
 
-**EU data-residency** is offered by three _managed_ entries — **Box (ascii.dev)** (DE/FI/FR), **OmniRun** (Hetzner/DE) and **ainclave** (bare metal, EU). Self-hostable tools (Mitos, Cleanroom, microsandbox, smolvm, …) can additionally be run in the EU _by you_. Still a minority across 38 providers.
+**EU data-residency** is offered by three _managed_ entries — **Box (ascii.dev)** (DE/FI/FR), **OmniRun** (Hetzner/DE) and **ainclave** (bare metal, EU). Self-hostable tools (Mitos, Cleanroom, microsandbox, smolvm, …) can additionally be run in the EU _by you_. Still a minority across 40 providers.
 
 **Control-plane reachable from inside** (the "front desk" risk): Sprites documents an in-sandbox management API (reachable); Modal documents it is _not_. Others undocumented.
 
@@ -109,10 +111,11 @@ Strongest isolation (own kernel per sandbox), built on Firecracker, libkrun, and
 - [Matchlock](https://github.com/jingkaihe/matchlock)
 - [Lizard Sandboxes](https://lizard.build/sandboxes) - Managed sandboxes whose Firecracker runtime gives each sandbox its own kernel; pod-backed volumes and restored pod snapshots use a separate shared-kernel runc runtime.
 - [Gondolin](https://github.com/earendil-works/gondolin)
+- [Mudroom](https://github.com/Kernel-Hunter/mudroom) - Runs coding agents in a Linux micro-VM per session (Apple's `container` on Apple-silicon Macs) on a copy-on-write clone of the project, with outbound traffic limited to an allowlist proxy and an nftables firewall inside the VM; early prototype.
 
 ## Containers & gVisor
 
-Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Containers. Verified entries are in the matrix above; additional projects:
+Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Containers. Verified entries are in the matrix above; the list below adds open-source projects not (yet) in the matrix.
 
 - [llm-sandbox](https://github.com/vndee/llm-sandbox) - Python library that runs LLM-generated code on Docker, Podman or Kubernetes backends.
 - [MCP Runner](https://github.com/abir-taheer/mcp-runner) - Runs dockerized MCP servers as ephemeral, multi-tenant deployments on the gVisor runtime.
@@ -124,6 +127,7 @@ Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Co
 - [clampdown](https://github.com/89luca89/clampdown) - Hardened container sandbox with an egress-filtering sidecar and an auth proxy that keeps API keys out of the agent container.
 - [code-on-incus](https://github.com/mensfeld/code-on-incus) - Gives each agent its own Incus system container with root, systemd and Docker inside.
 - [clawker](https://github.com/schmitthub/clawker) - Self-hosted Docker sandboxes for coding agents, running behind an egress filter.
+- [AirlockAI](https://github.com/larytet-py/AirlockAI) - Runs Claude Code in Docker containers (optional gVisor) on an internal network with no route out; the only exit is a per-session gateway that exposes approved infrastructure tools (kubectl, SSH, Jira, Airflow) and holds the credentials. Early-stage.
 
 ## Process & namespace sandboxes
 
@@ -171,10 +175,13 @@ Related but not untrusted-code sandboxes for coding agents:
 - [GitHub Codespaces](https://github.com/features/codespaces) - Cloud dev environments; see also [Replit](https://replit.com).
 - [Steel.dev](https://steel.dev) - Sandboxed browser sessions (not general code exec).
 - [Clusy](https://www.clusy.io) - Agent-native notebook for ML/data science; managed-only, runs agent-written cells on cloud CPU/GPU "managed cloud sandboxes". Isolation mechanism, tenant boundary and egress controls undocumented; workspace separation stated as logical only.
+- [Cloudish](https://cloudish.ai) - Managed container host for agent apps: each app is its own Kubernetes pod on worker machines shared with other tenants, sandboxed with gVisor by default (`kata` per app via `runtimeClass`), so apps don't share the host kernel; inbound only through the platform proxy, no Kubernetes credentials, default seccomp and no privilege escalation; pod-to-pod traffic is not restricted yet.
 - [ComputeSDK](https://computesdk.com) - Provider-agnostic router/SDK across sandbox backends (no own isolation); see also [VibeKit](https://docs.vibekit.sh).
 - [agentbox (madarco)](https://github.com/madarco/agentbox) - Self-hosted CLI running coding agents in parallel (Docker+FUSE / cloud VM); dev-workflow tooling on off-the-shelf isolation. MIT.
 - [Giant Swarm Agent Platform](https://www.giantswarm.io/agent-platform) - Kubernetes-based agent governance/orchestration control plane (MCP); ships no dedicated untrusted-code sandbox.
+- [HOL Guard](https://hol.org/guard) - Policy checks for supported AI coding-agent shell, file, package and MCP actions; no process or VM isolation.
 - [Fireactions](https://github.com/hostinger/fireactions) - GitHub-Actions runner orchestrator on Firecracker µVMs; no agent/sandbox API. Apache-2.0.
+- [dtshim](https://github.com/korableg/dtshim) - Host-command bridge for agents in Docker containers: a symlinked client forwards args, env and stdin to a host daemon over TCP or a Unix socket, which runs the command on the host, optionally restricted by a YAML allowlist policy; adds no isolation itself. MIT.
 
 ## Contributing
 
@@ -189,3 +196,5 @@ Released under [CC0-1.0](LICENSE) — public domain.
 [^resume]: E2B is ephemeral but supports pause/resume.
 [^agentenv]: AgentENV sources: [architecture](https://kvcache-ai.github.io/AgentENV/latest/internals/architecture.html), [networking and persistence](https://kvcache-ai.github.io/AgentENV/latest/concepts/sandboxes.html), [environment injection](https://kvcache-ai.github.io/AgentENV/latest/concepts/templates.html), and [license](https://github.com/kvcache-ai/AgentENV/blob/main/LICENSE).
 [^ainclave]: ainclave's own [docs](https://www.ainclave.com/security/microvm-isolation) describe a placeholder env var, live-substituted on the outbound request by a proxy — but that proxy runs inside the same guest as the agent process, and ainclave itself calls cross-process leakage to the agent "untested."
+[^workpaper]: Workpaper sources: [own-kernel VM, not a container](https://docs.workpaper.co/how-it-works), [full outbound internet](https://docs.workpaper.co/limits) (the no-sign-up [free trial](https://docs.workpaper.co/free-trial) is limited to code/package sites and AI APIs), [secrets passed with `--env`](https://docs.workpaper.co/agents), and [stop saves disk and memory](https://docs.workpaper.co/how-it-works).
+[^createos]: CreateOS Sandbox sources: [Firecracker microVM per sandbox](https://docs.createos.sh/Sandbox/SDK/Explanation/VM-Sandboxes), [egress open with no rules, deny-by-default once any allowlist rule is set, enforced on the host](https://docs.createos.sh/Sandbox/REST-API/Egress), [secrets passed as `envs` are readable inside the sandbox](https://docs.createos.sh/Sandbox/Security), and state: [disposable, ephemeral sandboxes](https://docs.createos.sh/Sandbox/Overview) that can also be [paused to a durable snapshot and resumed](https://docs.createos.sh/Sandbox/REST-API/Pause-Resume-Fork).
