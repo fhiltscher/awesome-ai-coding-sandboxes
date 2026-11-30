@@ -140,6 +140,7 @@ Syscall/filesystem/network restriction for individual processes, built on Bubble
 - [sandlock](https://github.com/multikernel/sandlock) - Confines untrusted code with Landlock, seccomp-bpf and seccomp user notification; no root, no cgroups, copy-on-write working directory.
 - [HiveBox](https://github.com/TetiAI/hivebox) - Namespaces, cgroups, seccomp and Landlock behind a CLI and REST API, one OpenCode agent per sandbox.
 - [ClaudeCage](https://github.com/PACHAKUTlQ/ClaudeCage) - Packs Claude Code into a single portable bubblewrap sandbox scoped to one project directory.
+- [TartarOS](https://github.com/carlostapiacl/tartaros) - Single binary that confines a coding agent with Landlock and seccomp on Linux and Seatbelt on macOS; egress is denied by default and opened per domain through a local broker. Alpha.
 
 ## Filesystem & WebAssembly sandboxes
 
