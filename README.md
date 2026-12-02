@@ -150,6 +150,7 @@ Syscall/filesystem/network restriction for individual processes, built on Bubble
 - [Capsule](https://github.com/capsulerun/capsule) - Runtime that executes agent tasks as untrusted code in isolated WebAssembly environments.
 - [AgentVM](https://github.com/deepclause/agentvm) - Node.js library running an Alpine Linux VM compiled to WebAssembly (container2wasm) in a worker thread.
 - [amla-sandbox](https://github.com/amlalabs/amla-sandbox) - WebAssembly sandbox for agent code with capability enforcement, a virtual filesystem and no network.
+- [BrowserPod](https://browserpod.io) - A Linux-like virtual machine in WebAssembly that runs in your users' browsers. Free, unmetered, private.
 
 ## Isolation building blocks
 
