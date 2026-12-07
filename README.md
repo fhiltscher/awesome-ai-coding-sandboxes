@@ -181,6 +181,7 @@ Related but not untrusted-code sandboxes for coding agents:
 - [HOL Guard](https://hol.org/guard) - Policy checks for supported AI coding-agent shell, file, package and MCP actions; no process or VM isolation.
 - [Fireactions](https://github.com/hostinger/fireactions) - GitHub-Actions runner orchestrator on Firecracker µVMs; no agent/sandbox API. Apache-2.0.
 - [dtshim](https://github.com/korableg/dtshim) - Host-command bridge for agents in Docker containers: a symlinked client forwards args, env and stdin to a host daemon over TCP or a Unix socket, which runs the command on the host, optionally restricted by a YAML allowlist policy; adds no isolation itself. MIT.
+- [Buddy Sandboxes](https://buddy.works/sandboxes) - Managed Linux machines in the Buddy.Works cloud, each with its own filesystem, processes and network, a persistent disk, passwordless `sudo` and Claude Code preinstalled; Git fetch and push are granted per Sandbox, so no repository credentials sit inside, and other secrets are injected as encrypted variables or files. Hypervisor and egress controls undocumented. Proprietary.
 
 ## Contributing
 
