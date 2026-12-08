@@ -139,6 +139,7 @@ Syscall/filesystem/network restriction for individual processes, built on Bubble
 - [Landrun](https://github.com/Zouuup/landrun) - Runs any Linux process in an unprivileged Landlock sandbox, firejail-style but kernel-native.
 - [sandlock](https://github.com/multikernel/sandlock) - Confines untrusted code with Landlock, seccomp-bpf and seccomp user notification; no root, no cgroups, copy-on-write working directory.
 - [HiveBox](https://github.com/TetiAI/hivebox) - Namespaces, cgroups, seccomp and Landlock behind a CLI and REST API, one OpenCode agent per sandbox.
+- [Runseal](https://github.com/zambodotdev/runseal) - Receipt-native process sandbox (PID, mount and network namespaces, deny-all egress): every run returns a verifiable AER-1 receipt binding the code, inputs, environment and outputs, so a third party can check what actually ran, offline.
 - [ClaudeCage](https://github.com/PACHAKUTlQ/ClaudeCage) - Packs Claude Code into a single portable bubblewrap sandbox scoped to one project directory.
 
 ## Filesystem & WebAssembly sandboxes
