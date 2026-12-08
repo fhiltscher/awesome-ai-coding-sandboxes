@@ -127,6 +127,7 @@ Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Co
 - [code-on-incus](https://github.com/mensfeld/code-on-incus) - Gives each agent its own Incus system container with root, systemd and Docker inside.
 - [clawker](https://github.com/schmitthub/clawker) - Self-hosted Docker sandboxes for coding agents, running behind an egress filter.
 - [AirlockAI](https://github.com/larytet-py/AirlockAI) - Runs Claude Code in Docker containers (optional gVisor) on an internal network with no route out; the only exit is a per-session gateway that exposes approved infrastructure tools (kubectl, SSH, Jira, Airflow) and holds the credentials. Early-stage.
+- [Cleat](https://github.com/cleatdev/cleat) - Runs Claude Code in one Docker container per project on the shared host kernel, leaving the host home directory unmounted and mounting SSH keys, git identity, GitHub auth and the Docker socket only through opt-in capabilities.
 
 ## Process & namespace sandboxes
 
