@@ -111,7 +111,7 @@ Strongest isolation (own kernel per sandbox), built on Firecracker, libkrun, and
 - [Matchlock](https://github.com/jingkaihe/matchlock)
 - [Gondolin](https://github.com/earendil-works/gondolin)
 - [Mudroom](https://github.com/Kernel-Hunter/mudroom) - Runs coding agents in a Linux micro-VM per session (Apple's `container` on Apple-silicon Macs) on a copy-on-write clone of the project, with outbound traffic limited to an allowlist proxy and an nftables firewall inside the VM; early prototype.
-- [airgap](https://github.com/dhruvil-codes/airgap) - Rust MCP server and CLI that routes coding-agent installs, builds, and tests into disposable Linux microVMs (GMI AgentBox, E2B, or local Docker fallback), with pre-execution prompt-injection scanning, supply-chain typosquat audits, default canary honeytokens, and log secret redaction.
+- [airgap](https://github.com/dhruvil-codes/airgap) - MCP server and CLI that runs coding agents' builds and tests in disposable Linux microVMs on GMI Cloud AgentBox or E2B; its optional local Docker mode uses containers that share the host kernel.
 
 ## Containers & gVisor
 
