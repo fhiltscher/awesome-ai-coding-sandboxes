@@ -428,7 +428,7 @@
     "item": {
       "@type": "SoftwareApplication",
       "name": "bead",
-      "url": "https://bead.run",
+      "url": "https://bead.run/",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux",
       "featureList": [
