@@ -663,6 +663,24 @@
     "position": 37,
     "item": {
       "@type": "SoftwareApplication",
+      "name": "Lizard Sandboxes",
+      "url": "https://lizard.build/sandboxes",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "featureList": [
+        "Firecracker µVM isolation",
+        "? egress control",
+        "env-in secrets",
+        "Managed",
+        "ephemeral and persistent workspace"
+      ]
+    }
+  },
+  {
+    "@type": "ListItem",
+    "position": 38,
+    "item": {
+      "@type": "SoftwareApplication",
       "name": "Tuist Sandboxes",
       "url": "https://tuist.dev/en/docs/guides/features/sandboxes",
       "applicationCategory": "DeveloperApplication",
@@ -678,7 +696,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 38,
+    "position": 39,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Baponi",
@@ -696,7 +714,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 39,
+    "position": 40,
     "item": {
       "@type": "SoftwareApplication",
       "name": "OpenSandbox",
@@ -715,7 +733,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 40,
+    "position": 41,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Cloudflare Sandboxes",
@@ -733,7 +751,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 41,
+    "position": 42,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Daytona",
@@ -752,7 +770,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 42,
+    "position": 43,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Hotcell",
@@ -771,7 +789,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 43,
+    "position": 44,
     "item": {
       "@type": "SoftwareApplication",
       "name": "AIO Sandbox",
@@ -790,7 +808,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 44,
+    "position": 45,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Modal",
@@ -808,7 +826,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 45,
+    "position": 46,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Beam",
@@ -827,7 +845,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 46,
+    "position": 47,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Kubernetes Agent Sandbox",
@@ -846,7 +864,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 47,
+    "position": 48,
     "item": {
       "@type": "SoftwareApplication",
       "name": "OpenHands",
