@@ -69,16 +69,17 @@ _Last updated: 2026-11-17 · Actively maintained — PRs welcome._
 | [Beam](https://beam.cloud)                                                   | gVisor + runc                         | full-by-default (cfg)         | env-in              | Both                    | pers         | AGPL       |
 | [Kubernetes Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) | gVisor/Kata (pluggable)               | none (delegated)              | env-in              | Self-host (Kubernetes)  | pers         | Apache     |
 | [OpenHands](https://github.com/OpenHands/OpenHands)                          | Container (Docker)                    | none                          | env-in              | Both                    | both         | MIT        |
+| [BrowserPod](https://browserpod.io)                                          | WASM (browser)                        | configurable (Edge allowlist)[^browserpod] | ?                   | Both (self-host: Ent.)  | both         | Prop.      |
 
 ## What the data shows
 
-**Restricted-by-default egress is the minority.** Deny-by-default: **Cleanroom, smolvm (smol-machines), Leap0, InstaVM, Mitos, ainclave, Baponi**; allowlist-default: **Sprites**. Seventeen offer _configurable_ egress (opt-in), and the rest ship open outbound or delegate/none (Modal, Beam, Northflank, Arrakis, Box, Morph, Tensorlake, Novita, Workpaper, Kubernetes Agent Sandbox, OpenHands). _Isolation is common; egress control is not._
+**Restricted-by-default egress is the minority.** Deny-by-default: **Cleanroom, smolvm (smol-machines), Leap0, InstaVM, Mitos, ainclave, Baponi**; allowlist-default: **Sprites**. Eighteen offer _configurable_ egress (opt-in), and the rest ship open outbound or delegate/none (Modal, Beam, Northflank, Arrakis, Box, Morph, Tensorlake, Novita, Workpaper, Kubernetes Agent Sandbox, OpenHands). _Isolation is common; egress control is not._
 
 **Secrets brokering (creds kept out of the sandbox)** is now a real cluster: Cleanroom, smolvm, Leap0, InstaVM, Mitos, ainclave, Superserve, Islo, Declaw, Vercel Sandbox, BoxLite, OpenComputer, Blaxel, microsandbox, Runloop, Baponi, OpenSandbox, Cloudflare, Daytona. Env-in: AgentENV, E2B, Modal, Northflank, Beam, Arrakis, SmolVM (Celesto), Qbox, Katakate, Sprites, Morph, Tensorlake, Box, Novita, Workpaper, AIO Sandbox, Kubernetes Agent Sandbox, OpenHands, OmniRun, CreateOS Sandbox.
 
 **The strong-posture set** (µVM/VM **and** restricted egress **and** brokered secrets) is small: **Cleanroom, smolvm (smol-machines), Leap0, InstaVM, Mitos, ainclave** — plus Superserve/Islo/Declaw/OpenComputer on configurable egress. That's the bar to beat.
 
-**EU data-residency** is offered by three _managed_ entries — **Box (ascii.dev)** (DE/FI/FR), **OmniRun** (Hetzner/DE) and **ainclave** (bare metal, EU). Self-hostable tools (Mitos, Cleanroom, microsandbox, smolvm, …) can additionally be run in the EU _by you_. Still a minority across 40 providers.
+**EU data-residency** is offered by three _managed_ entries — **Box (ascii.dev)** (DE/FI/FR), **OmniRun** (Hetzner/DE) and **ainclave** (bare metal, EU). Self-hostable tools (Mitos, Cleanroom, microsandbox, smolvm, …) can additionally be run in the EU _by you_. Still a minority across 41 providers.
 
 **Control-plane reachable from inside** (the "front desk" risk): Sprites documents an in-sandbox management API (reachable); Modal documents it is _not_. Others undocumented.
 
@@ -150,7 +151,6 @@ Syscall/filesystem/network restriction for individual processes, built on Bubble
 - [Capsule](https://github.com/capsulerun/capsule) - Runtime that executes agent tasks as untrusted code in isolated WebAssembly environments.
 - [AgentVM](https://github.com/deepclause/agentvm) - Node.js library running an Alpine Linux VM compiled to WebAssembly (container2wasm) in a worker thread.
 - [amla-sandbox](https://github.com/amlalabs/amla-sandbox) - WebAssembly sandbox for agent code with capability enforcement, a virtual filesystem and no network.
-- [BrowserPod](https://browserpod.io) - A Linux-like virtual machine in WebAssembly that runs in your users' browsers. Free, unmetered, private.
 
 ## Isolation building blocks
 
@@ -198,3 +198,4 @@ Released under [CC0-1.0](LICENSE) — public domain.
 [^ainclave]: ainclave's own [docs](https://www.ainclave.com/security/microvm-isolation) describe a placeholder env var, live-substituted on the outbound request by a proxy — but that proxy runs inside the same guest as the agent process, and ainclave itself calls cross-process leakage to the agent "untested."
 [^workpaper]: Workpaper sources: [own-kernel VM, not a container](https://docs.workpaper.co/how-it-works), [full outbound internet](https://docs.workpaper.co/limits) (the no-sign-up [free trial](https://docs.workpaper.co/free-trial) is limited to code/package sites and AI APIs), [secrets passed with `--env`](https://docs.workpaper.co/agents), and [stop saves disk and memory](https://docs.workpaper.co/how-it-works).
 [^createos]: CreateOS Sandbox sources: [Firecracker microVM per sandbox](https://docs.createos.sh/Sandbox/SDK/Explanation/VM-Sandboxes), [egress open with no rules, deny-by-default once any allowlist rule is set, enforced on the host](https://docs.createos.sh/Sandbox/REST-API/Egress), [secrets passed as `envs` are readable inside the sandbox](https://docs.createos.sh/Sandbox/Security), and state: [disposable, ephemeral sandboxes](https://docs.createos.sh/Sandbox/Overview) that can also be [paused to a durable snapshot and resumed](https://docs.createos.sh/Sandbox/REST-API/Pause-Resume-Fork).
+[^browserpod]: BrowserPod sources: [WebAssembly Linux kernel running in the browser](https://browserpod.io/docs/overview); [the fetch network follows the browser's CORS rules by default, and Edge Pro lets you edit the allowlist per API key](https://browserpod.io/docs/understanding-browserpod/networking); [ephemeral by default, persistent with a `storageKey`](https://browserpod.io/docs/understanding-browserpod/filesystem); [Community Licence, with self-hosting and redistribution needing an Enterprise Licence](https://browserpod.io/docs/more/licensing).
