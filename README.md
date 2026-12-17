@@ -6,7 +6,7 @@ AI coding agents run arbitrary, model-generated commands. The hard part isn't sp
 
 <!-- Keep this date in sync with last_modified_at in _config.yml — it drives
      <lastmod> in sitemap.xml and dateModified in the JSON-LD graph. -->
-_Last updated: 2026-11-17 · Actively maintained — PRs welcome._
+_Last updated: 2026-12-17 · Actively maintained — PRs welcome._
 
 ## Contents
 
@@ -88,7 +88,7 @@ _Last updated: 2026-11-17 · Actively maintained — PRs welcome._
 
 **The strong-posture set** (µVM/VM **and** restricted egress **and** brokered secrets) is small: **Cleanroom, smolvm (smol-machines), Leap0, InstaVM, Mitos, ainclave** — plus Superserve/InstaBox/Islo/Declaw/kosa8/OpenComputer/CubePod on configurable egress. That's the bar to beat.
 
-**EU data-residency** is offered by three _managed_ entries — **Box (ascii.dev)** (DE/FI/FR), **OmniRun** (Hetzner/DE) and **ainclave** (bare metal, EU). Self-hostable tools (Mitos, Cleanroom, microsandbox, smolvm, …) can additionally be run in the EU _by you_. Still a minority across 50 providers.
+**EU data-residency** is offered by four _managed_ entries — **Box (ascii.dev)** (DE/FI/FR), **OmniRun** (Hetzner/DE), **flockvm** (OVHcloud/FR) and **ainclave** (bare metal, EU). Self-hostable tools (Mitos, Cleanroom, microsandbox, smolvm, …) can additionally be run in the EU _by you_. Still a minority across 50 providers.
 
 **Control-plane reachable from inside** (the "front desk" risk): Sprites documents an in-sandbox management API (reachable); Modal documents it is _not_. Others undocumented.
 
@@ -138,7 +138,7 @@ Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Co
 - [code-on-incus](https://github.com/mensfeld/code-on-incus) - Gives each agent its own Incus system container with root, systemd and Docker inside.
 - [clawker](https://github.com/schmitthub/clawker) - Self-hosted Docker sandboxes for coding agents, running behind an egress filter.
 - [AirlockAI](https://github.com/larytet-py/AirlockAI) - Runs Claude Code in Docker containers (optional gVisor) on an internal network with no route out; the only exit is a per-session gateway that exposes approved infrastructure tools (kubectl, SSH, Jira, Airflow) and holds the credentials. Early-stage.
-- [Cleat](https://github.com/cleatdev/cleat) - Runs Claude Code in one Docker container per project on the shared host kernel, leaving the host home directory unmounted and mounting SSH keys, git identity, GitHub auth and the Docker socket only through opt-in capabilities.
+- [Cleat](https://github.com/cleatdev/cleat) - Runs Claude Code in one Docker container per project on the shared host kernel, leaving the host home directory unmounted and mounting SSH keys, Git identity, GitHub auth and the Docker socket only through opt-in capabilities.
 - [RayTrace](https://github.com/RayTrace-Inc/RayTrace) - Runs coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Hermes) in a Docker container under gVisor inside a Lima VM; a collector outside the sandbox records commands, exit codes, file changes and network connections.
 - [co:op](https://github.com/AndrewDryga/coop) - Runs Claude Code, Codex and other CLI agents in a local Docker or Apple Container box with filtered egress to approved hosts, secret files hidden, and provider tokens added to requests from outside the container.
 - [AEGIS by 100monkeys.ai](https://github.com/100monkeys-ai/aegis-orchestrator) - Self-hosted agent orchestrator that runs agents in Docker-backed isolation under declarative, deny-by-default network and filesystem policy from manifests (Firecracker micro-VMs planned); beta, AGPL-3.0.
@@ -213,7 +213,7 @@ Released under [CC0-1.0](LICENSE) — public domain.
 [^resume]: E2B is ephemeral but supports pause/resume.
 [^agentenv]: AgentENV sources: [architecture](https://kvcache-ai.github.io/AgentENV/latest/internals/architecture.html), [networking and persistence](https://kvcache-ai.github.io/AgentENV/latest/concepts/sandboxes.html), [environment injection](https://kvcache-ai.github.io/AgentENV/latest/concepts/templates.html), and [license](https://github.com/kvcache-ai/AgentENV/blob/main/LICENSE).
 [^ainclave]: ainclave's own [docs](https://www.ainclave.com/security/microvm-isolation) describe a placeholder env var, live-substituted on the outbound request by a proxy — but that proxy runs inside the same guest as the agent process, and ainclave itself calls cross-process leakage to the agent "untested."
-[^workpaper]: Workpaper sources: [own-kernel VM, not a container](https://docs.workpaper.co/how-it-works), [full outbound internet](https://docs.workpaper.co/limits) (the no-sign-up [free trial](https://docs.workpaper.co/free-trial) is limited to code/package sites and AI APIs), [secrets passed with `--env`](https://docs.workpaper.co/agents), and [stop saves disk and memory](https://docs.workpaper.co/how-it-works).
+[^workpaper]: Workpaper sources: [own-kernel VM, not a container](https://docs.workpaper.co/how-it-works), [full outbound internet](https://docs.workpaper.co/limits) (the no-sign-up [free trial](https://docs.workpaper.co/free-trial) is limited to code/package sites and AI APIs), [secrets passed with `--env`](https://docs.workpaper.co/agents), and stop saves disk and memory (how-it-works page).
 [^createos]: CreateOS Sandbox sources: [Firecracker microVM per sandbox](https://docs.createos.sh/Sandbox/SDK/Explanation/VM-Sandboxes), [egress open with no rules, deny-by-default once any allowlist rule is set, enforced on the host](https://docs.createos.sh/Sandbox/REST-API/Egress), [secrets passed as `envs` are readable inside the sandbox](https://docs.createos.sh/Sandbox/Security), and state: [disposable, ephemeral sandboxes](https://docs.createos.sh/Sandbox/Overview) that can also be [paused to a durable snapshot and resumed](https://docs.createos.sh/Sandbox/REST-API/Pause-Resume-Fork).
 [^instabox]: InstaBox sources: [Firecracker microVM per Linux machine](https://instabox.sh/docs/machines/overview), [outbound network policy (`--allow-domain`, `--allow-cidr`, `--block-outbound`)](https://instabox.sh/docs/security/network-policy), [outbound HTTPS proxy swapping opaque `ibsec_...` placeholders so real credentials never land in the machine](https://instabox.sh/docs/security/secrets), and [persistent disk with RAM-preserving auto-pause and snapshots](https://instabox.sh/docs/machines/auto-pause).
 [^getrollouts]: getrollouts sources: [Firecracker microVM per sandbox, outbound open by default, `allow_internet_access=False` and `allow_out`/`deny_out` allowlist, `envs` readable inside the sandbox](https://getrollouts.dev/docs#security), [hosted service, no self-host](https://getrollouts.dev/vs-e2b), and state: [pause keeps memory and disk, paused sandboxes kept 30 days](https://getrollouts.dev/docs#lifecycle).
