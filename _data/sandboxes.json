@@ -921,7 +921,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 41,
+    "position": 51,
     "item": {
       "@type": "SoftwareApplication",
       "name": "BrowserPod",
@@ -929,7 +929,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux",
       "featureList": [
-        "WASM (browser) isolation",
+        "WebAssembly (browser) isolation",
         "configurable (Edge allowlist) egress control",
         "? secrets",
         "Both (self-host: Ent.)",
