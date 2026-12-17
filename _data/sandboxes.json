@@ -848,6 +848,25 @@
     "position": 47,
     "item": {
       "@type": "SoftwareApplication",
+      "name": "boxfork",
+      "url": "https://github.com/mvplab-ai/boxfork",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "featureList": [
+        "gVisor (container fallback) isolation",
+        "full-by-default egress control",
+        "env-in secrets",
+        "Self-host",
+        "ephemeral and persistent workspace"
+      ],
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  {
+    "@type": "ListItem",
+    "position": 48,
+    "item": {
+      "@type": "SoftwareApplication",
       "name": "Kubernetes Agent Sandbox",
       "url": "https://github.com/kubernetes-sigs/agent-sandbox",
       "applicationCategory": "DeveloperApplication",
@@ -864,7 +883,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 48,
+    "position": 49,
     "item": {
       "@type": "SoftwareApplication",
       "name": "OpenHands",
