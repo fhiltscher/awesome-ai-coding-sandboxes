@@ -953,5 +953,23 @@
       ],
       "license": "https://opensource.org/licenses/MIT"
     }
+  },
+  {
+    "@type": "ListItem",
+    "position": 53,
+    "item": {
+      "@type": "SoftwareApplication",
+      "name": "BrowserPod",
+      "url": "https://browserpod.io",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "featureList": [
+        "WebAssembly (browser) isolation",
+        "configurable (Edge allowlist) egress control",
+        "? secrets",
+        "Both (self-host: Ent.)",
+        "ephemeral and persistent workspace"
+      ]
+    }
   }
 ]
