@@ -737,6 +737,25 @@
     "position": 41,
     "item": {
       "@type": "SoftwareApplication",
+      "name": "Hotcell",
+      "url": "https://github.com/directionally-local/hotcell",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "featureList": [
+        "Container (opt. FC/VZ µVM) isolation",
+        "configurable egress control",
+        "brokered secrets",
+        "Self-host",
+        "ephemeral and persistent workspace"
+      ],
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  {
+    "@type": "ListItem",
+    "position": 42,
+    "item": {
+      "@type": "SoftwareApplication",
       "name": "AIO Sandbox",
       "url": "https://github.com/agent-infra/sandbox",
       "applicationCategory": "DeveloperApplication",
@@ -753,7 +772,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 42,
+    "position": 43,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Modal",
@@ -771,7 +790,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 43,
+    "position": 44,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Beam",
@@ -790,7 +809,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 44,
+    "position": 45,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Kubernetes Agent Sandbox",
@@ -809,7 +828,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 45,
+    "position": 46,
     "item": {
       "@type": "SoftwareApplication",
       "name": "OpenHands",
