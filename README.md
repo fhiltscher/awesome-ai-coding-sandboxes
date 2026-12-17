@@ -201,6 +201,7 @@ Related but not untrusted-code sandboxes for coding agents:
 - [Fireactions](https://github.com/hostinger/fireactions) - GitHub-Actions runner orchestrator on Firecracker µVMs; no agent/sandbox API. Apache-2.0.
 - [dtshim](https://github.com/korableg/dtshim) - Host-command bridge for agents in Docker containers: a symlinked client forwards args, env and stdin to a host daemon over TCP or a Unix socket, which runs the command on the host, optionally restricted by a YAML allowlist policy; adds no isolation itself. MIT.
 - [Buddy Sandboxes](https://buddy.works/sandboxes) - Managed Linux machines in the Buddy.Works cloud, each with its own filesystem, processes and network, a persistent disk, passwordless `sudo` and Claude Code preinstalled; Git fetch and push are granted per Sandbox, so no repository credentials sit inside, and other secrets are injected as environment variables or files (encrypted at rest). Hypervisor and egress controls undocumented. Proprietary.
+- [airgap](https://github.com/dhruvil-codes/airgap) - MCP server and CLI that runs agents' builds and tests in disposable GMI Cloud AgentBox or E2B microVMs (outbound open by default, optional none/allowlist policy where the backend enforces it) and redacts secrets from returned output; no own isolation layer, local Docker trial mode shares the host kernel. Early development.
 
 ## Contributing
 
