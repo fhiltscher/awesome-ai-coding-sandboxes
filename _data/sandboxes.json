@@ -736,6 +736,23 @@
     "position": 41,
     "item": {
       "@type": "SoftwareApplication",
+      "name": "PeerFoundry",
+      "url": "https://peerfoundry.ai",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "featureList": [
+        "Container (kernel n/s) isolation",
+        "deny-default egress control",
+        "? secrets",
+        "Managed"
+      ]
+    }
+  },
+  {
+    "@type": "ListItem",
+    "position": 42,
+    "item": {
+      "@type": "SoftwareApplication",
       "name": "OpenSandbox",
       "url": "https://github.com/alibaba/OpenSandbox",
       "applicationCategory": "DeveloperApplication",
@@ -752,7 +769,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 42,
+    "position": 43,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Cloudflare Sandboxes",
@@ -770,7 +787,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 43,
+    "position": 44,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Daytona",
@@ -789,7 +806,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 44,
+    "position": 45,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Hotcell",
@@ -808,7 +825,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 45,
+    "position": 46,
     "item": {
       "@type": "SoftwareApplication",
       "name": "AIO Sandbox",
@@ -827,7 +844,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 46,
+    "position": 47,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Modal",
@@ -845,7 +862,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 47,
+    "position": 48,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Beam",
@@ -864,7 +881,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 48,
+    "position": 49,
     "item": {
       "@type": "SoftwareApplication",
       "name": "boxfork",
@@ -883,7 +900,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 49,
+    "position": 50,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Kubernetes Agent Sandbox",
@@ -902,7 +919,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 50,
+    "position": 51,
     "item": {
       "@type": "SoftwareApplication",
       "name": "OpenHands",
