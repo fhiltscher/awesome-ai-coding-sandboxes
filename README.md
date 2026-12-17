@@ -136,6 +136,7 @@ Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Co
 - [Cleat](https://github.com/cleatdev/cleat) - Runs Claude Code in one Docker container per project on the shared host kernel, leaving the host home directory unmounted and mounting SSH keys, git identity, GitHub auth and the Docker socket only through opt-in capabilities.
 - [RayTrace](https://github.com/RayTrace-Inc/RayTrace) - Runs coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Hermes) in a Docker container under gVisor inside a Lima VM; a collector outside the sandbox records commands, exit codes, file changes and network connections.
 - [co:op](https://github.com/AndrewDryga/coop) - Runs Claude Code, Codex and other CLI agents in a local Docker or Apple Container box with filtered egress to approved hosts, secret files hidden, and provider tokens added to requests from outside the container.
+- [AEGIS by 100monkeys.ai](https://github.com/100monkeys-ai/aegis-orchestrator) - Self-hosted agent orchestrator that runs agents in Docker-backed isolation under declarative, deny-by-default network and filesystem policy from manifests (Firecracker micro-VMs planned); beta, AGPL-3.0.
 
 ## Process & namespace sandboxes
 
