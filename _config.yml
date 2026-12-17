@@ -41,5 +41,5 @@ defaults:
   - scope:
       path: "README.md"
     values:
-      last_modified_at: 2026-10-31
+      last_modified_at: 2026-12-17
       date_published: 2026-07-18
