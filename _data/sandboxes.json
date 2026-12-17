@@ -114,24 +114,6 @@
     "position": 7,
     "item": {
       "@type": "SoftwareApplication",
-      "name": "Sprites (Fly.io)",
-      "url": "https://fly.io/sprites",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Linux",
-      "featureList": [
-        "Firecracker µVM isolation",
-        "allowlist egress control",
-        "env-in secrets",
-        "Managed",
-        "persistent workspace"
-      ]
-    }
-  },
-  {
-    "@type": "ListItem",
-    "position": 8,
-    "item": {
-      "@type": "SoftwareApplication",
       "name": "microsandbox",
       "url": "https://github.com/superradcompany/microsandbox",
       "applicationCategory": "DeveloperApplication",
@@ -148,7 +130,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 9,
+    "position": 8,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Superserve",
@@ -167,11 +149,29 @@
   },
   {
     "@type": "ListItem",
-    "position": 10,
+    "position": 9,
     "item": {
       "@type": "SoftwareApplication",
       "name": "InstaBox",
       "url": "https://instabox.sh",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "featureList": [
+        "Firecracker µVM isolation",
+        "configurable (allowlist) egress control",
+        "brokered secrets",
+        "Managed",
+        "persistent workspace"
+      ]
+    }
+  },
+  {
+    "@type": "ListItem",
+    "position": 10,
+    "item": {
+      "@type": "SoftwareApplication",
+      "name": "Sprites (Fly.io)",
+      "url": "https://fly.io/sprites",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux",
       "featureList": [
