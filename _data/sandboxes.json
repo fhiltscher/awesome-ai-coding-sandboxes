@@ -682,6 +682,24 @@
     "position": 38,
     "item": {
       "@type": "SoftwareApplication",
+      "name": "PC Place",
+      "url": "https://pc.place",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "featureList": [
+        "VM (own kernel) isolation",
+        "full-by-default (allowlist) egress control",
+        "env-in secrets",
+        "Managed",
+        "persistent workspace"
+      ]
+    }
+  },
+  {
+    "@type": "ListItem",
+    "position": 39,
+    "item": {
+      "@type": "SoftwareApplication",
       "name": "Lizard Sandboxes",
       "url": "https://lizard.build/sandboxes",
       "applicationCategory": "DeveloperApplication",
@@ -697,7 +715,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 39,
+    "position": 40,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Tuist Sandboxes",
@@ -715,7 +733,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 40,
+    "position": 41,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Baponi",
@@ -733,7 +751,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 41,
+    "position": 42,
     "item": {
       "@type": "SoftwareApplication",
       "name": "PeerFoundry",
@@ -750,7 +768,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 42,
+    "position": 43,
     "item": {
       "@type": "SoftwareApplication",
       "name": "StrataBox",
@@ -768,7 +786,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 43,
+    "position": 44,
     "item": {
       "@type": "SoftwareApplication",
       "name": "OpenSandbox",
@@ -787,7 +805,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 44,
+    "position": 45,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Cloudflare Sandboxes",
@@ -805,7 +823,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 45,
+    "position": 46,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Daytona",
@@ -824,7 +842,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 46,
+    "position": 47,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Hotcell",
@@ -843,7 +861,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 47,
+    "position": 48,
     "item": {
       "@type": "SoftwareApplication",
       "name": "AIO Sandbox",
@@ -862,7 +880,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 48,
+    "position": 49,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Modal",
@@ -880,7 +898,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 49,
+    "position": 50,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Beam",
@@ -899,7 +917,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 50,
+    "position": 51,
     "item": {
       "@type": "SoftwareApplication",
       "name": "boxfork",
@@ -918,7 +936,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 51,
+    "position": 52,
     "item": {
       "@type": "SoftwareApplication",
       "name": "Kubernetes Agent Sandbox",
@@ -937,7 +955,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 52,
+    "position": 53,
     "item": {
       "@type": "SoftwareApplication",
       "name": "OpenHands",
@@ -956,7 +974,7 @@
   },
   {
     "@type": "ListItem",
-    "position": 53,
+    "position": 54,
     "item": {
       "@type": "SoftwareApplication",
       "name": "BrowserPod",
