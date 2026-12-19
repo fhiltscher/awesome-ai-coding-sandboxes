@@ -688,7 +688,7 @@
       "operatingSystem": "Linux",
       "featureList": [
         "VM (own kernel) isolation",
-        "full-by-default egress control",
+        "full-by-default (allowlist) egress control",
         "env-in secrets",
         "Managed",
         "persistent workspace"
