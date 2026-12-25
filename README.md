@@ -145,6 +145,7 @@ Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Co
 - [RayTrace](https://github.com/RayTrace-Inc/RayTrace) - Runs coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Hermes) in a Docker container under gVisor inside a Lima VM; a collector outside the sandbox records commands, exit codes, file changes and network connections.
 - [co:op](https://github.com/AndrewDryga/coop) - Runs Claude Code, Codex and other CLI agents in a local Docker or Apple Container box with filtered egress to approved hosts, secret files hidden, and provider tokens added to requests from outside the container.
 - [AEGIS by 100monkeys.ai](https://github.com/100monkeys-ai/aegis-orchestrator) - Self-hosted agent orchestrator that runs agents in Docker-backed isolation under declarative, deny-by-default network and filesystem policy from manifests (Firecracker micro-VMs planned); beta, AGPL-3.0.
+- [ShipGro](https://github.com/Vhailors/shipgro) - Runs each Claude Code or Codex step in a read-only Docker container without capabilities, on an internal network whose only exit is a proxy that admits that agent's model host. Early-stage.
 
 ## Process & namespace sandboxes
 
