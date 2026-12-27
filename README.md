@@ -125,6 +125,7 @@ Strongest isolation (own kernel per sandbox), built on Firecracker, libkrun, and
 - [Gondolin](https://github.com/earendil-works/gondolin)
 - [Mudroom](https://github.com/Kernel-Hunter/mudroom) - Runs coding agents in a Linux micro-VM per session (Apple's `container` on Apple-silicon Macs) on a copy-on-write clone of the project, with outbound traffic limited to an allowlist proxy and an nftables firewall inside the VM; early prototype.
 - [virtx](https://github.com/brekkylab/virtx) - Runs code in disposable libkrun microVMs (KVM, Hypervisor.framework or Windows Hypervisor Platform) from Python, Node.js or Rust, with no Docker or daemon; outbound network is on by default and can be switched off per sandbox.
+- [Hybridbox](https://github.com/SingularityX-Evolution/hybridbox) - Self-hosted MIT-licensed Go control plane pooling Linux KVM (Firecracker with Jailer, seccomp, cgroup v2, per-VM nftables) and Apple Silicon Mac (Lima + Apple Virtualization, Seatbelt) microVMs with default-blocked outbound egress, encrypted cross-architecture `/workspace` snapshots excluding `tmpfs` `/run/sbx-secrets`, and fail-closed creator-side egress on Mac nodes; early release (v0.2.0).
 
 ## Containers & gVisor
 
