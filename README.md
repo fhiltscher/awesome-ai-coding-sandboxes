@@ -150,6 +150,7 @@ Shared-kernel isolation; faster, weaker boundary — built on gVisor and Kata Co
 
 Syscall/filesystem/network restriction for individual processes, built on Bubblewrap, Landlock, and seccomp.
 
+- [a13n-envd](https://a13n.dev/docs/a13n-envd/) - A self-hosted execution daemon that confines agent commands with bubblewrap on Linux, Seatbelt on macOS, or experimental MXC on Windows and offers optional HTTPS credential brokering on Linux.
 - [Anthropic Sandbox Runtime](https://github.com/anthropic-experimental/sandbox-runtime) - Filesystem and network restrictions for arbitrary processes via Seatbelt on macOS and bubblewrap on Linux, plus proxy-based domain allowlisting.
 - [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) - Agent runtime that enforces declarative YAML policies on file access, exfiltration and network activity (alpha).
 - [Greywall](https://github.com/GreyhavenHQ/greywall) - Container-free, deny-by-default sandbox for filesystem, network and syscalls on Linux and macOS, with an allow-by-default watch mode.
