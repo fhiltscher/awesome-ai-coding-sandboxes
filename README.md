@@ -160,6 +160,7 @@ Syscall/filesystem/network restriction for individual processes, built on Bubble
 - [Runseal](https://github.com/zambodotdev/runseal) - Runner for agent-written Python/JavaScript in Linux PID, mount and network namespaces (no network interface, read-only system dirs, env allowlist, rlimits) that signs each run into an offline-verifiable AER-1 receipt; falls back to an unisolated process where namespaces are unavailable, and runs past the first 25 need a paid licence. MVP.
 - [ClaudeCage](https://github.com/PACHAKUTlQ/ClaudeCage) - Packs Claude Code into a single portable bubblewrap sandbox scoped to one project directory.
 - [TartarOS](https://github.com/carlostapiacl/tartaros) - Single binary that confines a coding agent with Landlock and seccomp on Linux and Seatbelt on macOS; egress is denied by default and opened per domain through a local broker. Alpha.
+- [Cantainer](https://github.com/cantainer/cantainer) - Rootless per-executable process isolation for agent tools and local MCP servers via Landlock and seccomp on Linux, with experimental Seatbelt support on Apple silicon macOS and signed OCI packages (experimental).
 
 ## Filesystem & WebAssembly sandboxes
 
