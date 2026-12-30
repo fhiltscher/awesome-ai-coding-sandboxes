@@ -125,6 +125,7 @@ Strongest isolation (own kernel per sandbox), built on Firecracker, libkrun, and
 - [Gondolin](https://github.com/earendil-works/gondolin)
 - [Mudroom](https://github.com/Kernel-Hunter/mudroom) - Runs coding agents in a Linux micro-VM per session (Apple's `container` on Apple-silicon Macs) on a copy-on-write clone of the project, with outbound traffic limited to an allowlist proxy and an nftables firewall inside the VM; early prototype.
 - [virtx](https://github.com/brekkylab/virtx) - Runs code in disposable libkrun microVMs (KVM, Hypervisor.framework or Windows Hypervisor Platform) from Python, Node.js or Rust, with no Docker or daemon; outbound network is on by default and can be switched off per sandbox.
+- [ChronoVM](https://chronovm.com) - Runs agent workloads in dedicated Linux 6.12 KVM microVMs (and Wasm isolates for short pure-compute steps) inside per-tenant user/mount/PID namespaces with seccomp-bpf, a virtio-net SSRF egress firewall, brokered per-tenant encrypted secrets and spend-capped LLM proxy tokens, and copy-on-write Merkle state snapshots; managed service with public SDKs and verifiable security proofs.
 
 ## Containers & gVisor
 
